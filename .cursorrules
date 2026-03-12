@@ -1,0 +1,96 @@
+# DJ Playlist Automator - Project Rules
+
+## Arquitetura
+- Modular: cada componente é isolado e testável
+- Pipeline linear: Spotify → Download → Analyze → Tag → Organize → Package
+- Strategy pattern para downloaders (fallback chain)
+- Dependency injection via constructors
+
+## Code Style
+- Python 3.10+ features (match/case, type hints)
+- Type hints obrigatórios em todas as funções públicas
+- Google-style docstrings
+- Naming: PascalCase (classes), snake_case (functions), UPPER_SNAKE_CASE (constants)
+- Max line length: 100 caracteres
+
+## Error Handling
+- Custom exceptions para cada módulo
+- Graceful degradation (fallback quando possível)
+- Logging estruturado com structlog
+- Retry com backoff exponencial para network operations
+
+## Testing
+- Unit tests para cada módulo
+- Integration tests para pipeline completo
+- Fixtures para audio files e API mocks
+- Coverage mínimo: 80%
+
+## Dependencies
+- Minimizar dependências externas
+- Preferir stdlib quando possível
+- Documentar instalação de deps sistema (ffmpeg)
+
+## Padrões Específicos
+
+### Spotify Module
+- Sempre validar URLs antes de processar
+- Cachear tokens OAuth2
+- Rate limiting proativo
+
+### Download System
+- Sempre validar bitrate pós-download
+- Cleanup de temporários em caso de erro
+- Logging detalhado de tentativas
+
+### Audio Analysis
+- Validar BPM range (60-200)
+- Corrigir multiplicadores (64 vs 128 vs 256)
+- Fallback para librosa se essentia não disponível
+
+### Metadata Tagging
+- Sempre embedding de artwork
+- Suportar MP3 (ID3v2.4) e FLAC (Vorbis)
+- Validar tags foram escritas com sucesso
+
+### File Organization
+- Sanitizar nomes de arquivo (remover caracteres inválidos)
+- Limitar tamanho de filename (255 chars)
+- Criar diretórios se não existirem
+
+### CLI
+- Progress bars para operações longas
+- Feedback claro de erros
+- Confirmação antes de operações destrutivas
+- --yes flag para automation
+
+## Paths Críticos
+- Sempre usar pathlib.Path (nunca strings)
+- Validar existência de diretórios antes de escrever
+- Usar context managers para temporary directories
+
+## Logging
+- INFO: operações principais (download iniciado, análise completa)
+- WARNING: fallbacks, qualidade menor que esperada
+- ERROR: falhas recuperáveis (track skip)
+- CRITICAL: falhas não recuperáveis (credenciais inválidas)
+
+## Performance
+- Max 5 downloads paralelos
+- Análise de áudio em background quando possível
+- Cache de análises (SHA256 hash do arquivo)
+
+## Security
+- NUNCA commitar .env
+- Validar todas as inputs de usuário
+- Sanitizar paths para evitar directory traversal
+- Timeout em todas as network requests
+
+## Memory Bank
+- Atualizar activeContext.md quando decisões arquiteturais mudarem
+- Atualizar progress.md após cada fase completada
+- Manter techContext.md sincronizado com requirements.txt
+
+## Camelot Wheel
+- Sempre converter keys para Camelot em tags
+- Manter key musical original em campo separado
+- Validar conversão está correta (testes)

@@ -1,0 +1,30 @@
+# Core Dependencies (versões mais recentes compatíveis com Python 3.14)
+spotipy>=2.23.0
+yt-dlp>=2024.3.10
+# spotdl 4.x não suporta Python 3.14; usar 3.9.6 até suporte oficial
+spotdl==3.9.6
+
+# Audio Processing
+librosa>=0.10.1
+numpy>=1.24.0
+scipy>=1.11.0
+soundfile>=0.12.1
+ffmpeg-python>=0.2.0
+
+# Metadata & Images
+mutagen>=1.47.0
+Pillow>=10.2.0
+
+# CLI & UI
+click>=8.1.7
+rich>=13.7.0
+
+# Utilities
+python-dotenv>=1.0.0
+pydantic>=2.5.0
+structlog>=24.1.0
+aiohttp>=3.9.0
+tenacity>=8.2.3
+
+# Optional: Advanced Audio Analysis (uncomment if needed)
+# essentia-tensorflow>=2.1b6.dev1034

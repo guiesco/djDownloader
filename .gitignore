@@ -1,0 +1,80 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.local
+
+# Cache (tokens, etc.)
+.cache/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Logs
+*.log
+logs/
+djdownloader.log
+
+# Output files
+output/
+downloads/
+temp/
+tmp/
+*.zip
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Downloaded audio files
+*.mp3
+*.flac
+*.m4a
+*.wav
+
+# Secrets
+credentials.json
+spotify_credentials.json
+
+# Cursor/AI
+.cursor/
+.cursorignore
+agent-transcripts/
